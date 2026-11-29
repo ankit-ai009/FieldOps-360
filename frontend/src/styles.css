@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply m-0 bg-bg text-ink leading-normal; font-family: var(--font), system-ui, sans-serif; }
+  h1 { @apply text-[26px] font-bold mb-5; }
+  input, select, textarea { @apply px-2.5 py-2 border border-slate-300 rounded-md bg-white text-ink; font: inherit; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent2; }
+  th { @apply font-semibold bg-black/[0.03] capitalize; }
+  th, td { @apply text-left px-3.5 py-2.5 border-b border-line align-top; }
+}
+
+@layer components {
+  .shell { @apply grid grid-cols-1 min-h-screen md:grid-cols-[230px_1fr]; }
+  aside { @apply bg-ink text-white p-5 flex flex-row flex-wrap items-center gap-5 md:flex-col md:items-stretch md:gap-6; }
+  aside h2 { @apply text-lg m-0; }
+  nav { @apply flex flex-row flex-wrap gap-1 md:flex-col; }
+  nav button { @apply bg-transparent border-0 text-slate-300 text-left px-3 py-2 rounded-md cursor-pointer; font: inherit; }
+  nav button:not(.on):hover { @apply bg-white/10; }
+  nav button.on { @apply bg-accent2 text-ink font-semibold; }
+  .me { @apply text-sm md:mt-auto; }
+  .me small { @apply text-slate-400; }
+  .me .link { @apply text-white; }
+  section { @apply p-5 w-full max-w-6xl md:p-7; }
+  .pipe { @apply bg-white border border-line rounded-lg px-4 py-4 mb-3.5; }
+  .pipe h3 { @apply m-0 mb-2.5 flex justify-between text-base; }
+  .pipe h3 span { @apply font-normal text-slate-500; }
+  .bar { @apply flex h-3 rounded-md overflow-hidden bg-line; }
+  .pipe ul { @apply list-none flex flex-wrap gap-x-4 p-0 mt-2.5 mb-0 text-sm; }
+  .pipe li b { @apply inline-block w-2.5 h-2.5 rounded-sm mr-1.5; }
+  .add { @apply grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-3 items-end bg-white border border-line rounded-lg p-4 mb-5; }
+  label { @apply flex flex-col gap-1 text-[13px] font-semibold; }
+  .primary { @apply bg-accent text-white border-0 rounded-md px-4 py-2.5 font-semibold cursor-pointer hover:brightness-110; }
+  .link { @apply bg-transparent border-0 text-accent cursor-pointer p-0 underline; }
+  .scroll { @apply overflow-x-auto bg-white border border-line rounded-lg; }
+  table { @apply border-collapse w-full text-sm; }
+  td select { @apply px-1.5 py-1; }
+  .empty { @apply text-slate-600 p-6 bg-white border border-dashed border-slate-300 rounded-lg; }
+  .err { @apply text-red-800 bg-red-50 px-3 py-2 rounded-md; }
+  .auth { @apply max-w-sm mx-auto mt-[12vh] px-5; }
+  .auth h1 { @apply mb-1; }
+  .auth form { @apply flex flex-col gap-2.5 my-4; }
+}
